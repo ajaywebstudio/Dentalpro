@@ -1118,7 +1118,7 @@
 
 <script>
 const products = [
-  { id:1, name:"Premium Dental Chair", category:"Chairs", badge:"Best Seller", icon:"🪑", features:["Hydraulic height adjustment","Integrated LED light","Memory foam cushioning","12-month warranty"] },
+  { id:1, url:"https://straumannprod-h.assetsadobe2.com/is/image/content/dam/sites/straumann/xy/product-card/4-3/mint-green/KR0006-01_V01-Straumann_Surgical_Implants_RGB_AEM_Card_4-3.jpg?fmt=webp&wid=320" ,name:"Premium Dental Chair", category:"Chairs", badge:"Best Seller", icon:"🪑", features:["Hydraulic height adjustment","Integrated LED light","Memory foam cushioning","12-month warranty"] },
   { id:2, name:"Electric Dental Handpiece", category:"Handpieces", badge:"New", icon:"⚙️", features:["300,000 RPM speed","Whisper-quiet motor","Anti-retraction system","Autoclavable head"] },
   { id:3, name:"Digital X-Ray Sensor", category:"X-Ray", badge:"Popular", icon:"📡", features:["Ultra-low radiation","High resolution sensor","PC & Mac compatible","Instant image display"] },
   { id:4, name:"Titanium Implant Kit", category:"Implants", badge:"", icon:"🦷", features:["Grade 5 titanium","Multiple sizes included","OSS compatible","CE certified"] },
@@ -1161,7 +1161,7 @@ let currentFilter = 'All';
 function renderProducts(container, items) {
   container.innerHTML = items.map(p => `
     <div class="product-card">
-      <div class="product-img">
+      <div class="product-img" style="background-image=url("'${p.url}'")">
         ${p.badge ? `<div class="product-badge">${p.badge}</div>` : ''}
         <span style="font-size:52px;">${p.icon}</span>
       </div>
