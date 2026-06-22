@@ -121,24 +121,31 @@
     display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center;
     position: relative; z-index: 1;
   }
+  
+  .hero-grid2 {
+    display: grid; grid-template-columns: 1fr 2fr; gap: 20px; align-items: right;
+    position: relative; z-index: 1;
+  }
+  
   .hero-badge {
     display: inline-flex; align-items: center; gap: 6px;
     background: rgba(14,159,140,.15); border: 1px solid rgba(14,159,140,.3);
-    color: var(--teal-light); font-size: 12px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase;
+    color: #ffffff; font-size: 12px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase;
     padding: 5px 14px; border-radius: 100px; margin-bottom: 20px;
   }
   .hero h1 {
     font-family: 'DM Serif Display', serif;
     font-size: clamp(32px, 4.5vw, 54px); line-height: 1.12;
-    color: white; margin-bottom: 18px;
+    color: var(--navy); margin-bottom: 18px;
   }
-  .hero h1 em { font-style: italic; color: var(--teal-light); }
-  .hero-sub { color: rgba(255,255,255,.7); font-size: 17px; line-height: 1.65; margin-bottom: 36px; max-width: 480px; }
+  .hero h1 em { font-style: italic; color: var(--teal); }
+  .hero-sub { color: var(--navy); font-size: 17px; line-height: 1.65; margin-bottom: 36px; max-width: 480px; }
   .hero-btns { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 40px; }
-  .hero-stats { display: flex; gap: 32px; flex-wrap: wrap; }
+  .hero-stats { display: flex; gap: 32px; flex-wrap: wrap;    background: white;
+    border-radius: var(--radius-lg);    padding: 20px;    box-shadow: 0 20px 60px rgba(0, 0, 0, .3); }
   .stat-item { }
-  .stat-num { font-family: 'DM Serif Display', serif; font-size: 28px; color: white; line-height: 1; }
-  .stat-label { font-size: 12px; color: rgba(255,255,255,.5); text-transform: uppercase; letter-spacing: .06em; margin-top: 2px; }
+  .stat-num { font-family: 'DM Serif Display', serif; font-size: 28px; color: var(--navy); line-height: 1; }
+  .stat-label { font-size: 12px; color: var(--teal); text-transform: uppercase; letter-spacing: .06em; margin-top: 2px; }
   .hero-visual { position: relative; display: flex; justify-content: center; align-items: center; }
   .hero-card-stack { position: relative; width: 100%; max-width: 380px; margin: 0 auto; }
   .hero-main-card {
@@ -466,6 +473,8 @@
     .hamburger { display: block; }
     .topbar-links { display: none; }
     .hero-grid { grid-template-columns: 1fr; gap: 40px; }
+	.hero-grid2 { grid-template-columns: 1fr; gap: 40px; }
+
     .hero-visual { display: none; }
     .hero { padding: 60px 0 50px; }
     .categories-grid { grid-template-columns: repeat(3, 1fr); }
@@ -482,6 +491,9 @@
     .section { padding: 60px 0; }
   }
   @media (max-width: 480px) {
+  .hero-grid h1 { Color: white }
+  .hero-sub {
+    color: white;
     .categories-grid { grid-template-columns: repeat(2, 1fr); }
     .products-grid { grid-template-columns: 1fr; }
     .why-grid { grid-template-columns: 1fr; }
@@ -503,6 +515,11 @@
     opacity: 0; transform: translateY(24px); transition: opacity .6s ease, transform .6s ease;
   }
   .reveal.visible { opacity: 1; transform: translateY(0); }
+  
+.content-2fr-item {
+  order: 2; 
+}
+
 </style>
 </head>
 <body>
@@ -577,7 +594,7 @@
 <div class="page active" id="page-home">
 
   <!-- HERO -->
-  <section class="hero">
+  <section class="hero"  style="background-attachment: fixed;background-size:cover;background-image:url('https://images.unsplash.com/photo-1629909613654-28e377c37b09?fm=jpg&q=60&w=3000&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8M3x8ZGVudGFsJTIwZXF1aXBtZW50fGVufDB8fDB8fHww');">
     <div class="container">
       <div class="hero-grid">
         <div class="hero-content">
@@ -643,8 +660,11 @@
   </div>
 
   <!-- CATEGORIES -->
-  <section class="section">
-    <div class="container">
+  <section class="section hero-grid2" style="background-image:url('https://image.made-in-china.com/2f0j00hAlQIaNPAWkw/Dxm-10b-Wall-Mounted-Dental-X-Ray-machine-Dental-Unit.webp'); background-repeat: no-repeat;
+  background-attachment: fixed;background-size:contain;">
+  <div class="container content-2fr-item">
+  </div>
+    <div class="container content-2fr-item">
       <div class="section-header reveal">
         <div class="section-tag">📂 Browse By Category</div>
         <h2 class="section-title">Complete Range of Dental Products</h2>
@@ -682,12 +702,16 @@
   </section>
 
   <!-- WHY CHOOSE US -->
-  <section class="section">
+  <section class="section" style="background-image:url('https://www.smilemerchants.com/images/baner-we.webp'); background-repeat: no-repeat;
+  background-attachment: fixed;background-size:cover;">
+  	 
+
     <div class="container">
+	
       <div class="section-header reveal">
         <div class="section-tag">💎 Why Dental</div>
-        <h2 class="section-title">Why Dental Professionals Choose Us</h2>
-        <p class="section-sub">We've been the trusted partner for dental clinics, hospitals, and colleges across India for over two decades.</p>
+        <h2 class="section-title" style="color:white;">Why Dental Professionals Choose Us</h2>
+        <p class="section-sub" style="color:white;">We've been the trusted partner for dental clinics, hospitals, and colleges across India for over two decades.</p>
       </div>
       <div class="why-grid">
         <div class="why-card reveal"><div class="why-icon">✅</div><div class="why-title">Genuine Products Only</div><div class="why-text">All products are sourced directly from authorized distributors and manufacturers. 100% authentic, no counterfeits.</div></div>
@@ -754,7 +778,7 @@
   </section>
 
   <!-- INDUSTRIES SERVED -->
-  <section class="section">
+  <section class="section" >
     <div class="container">
       <div class="section-header reveal">
         <div class="section-tag">🏥 Industries We Serve</div>
@@ -1118,14 +1142,14 @@
 
 <script>
 const products = [
-  { id:1, url:"https://straumannprod-h.assetsadobe2.com/is/image/content/dam/sites/straumann/xy/product-card/4-3/mint-green/KR0006-01_V01-Straumann_Surgical_Implants_RGB_AEM_Card_4-3.jpg?fmt=webp&wid=320" ,name:"Premium Dental Chair", category:"Chairs", badge:"Best Seller", icon:"🪑", features:["Hydraulic height adjustment","Integrated LED light","Memory foam cushioning","12-month warranty"] },
-  { id:2, name:"Electric Dental Handpiece", category:"Handpieces", badge:"New", icon:"⚙️", features:["300,000 RPM speed","Whisper-quiet motor","Anti-retraction system","Autoclavable head"] },
-  { id:3, name:"Digital X-Ray Sensor", category:"X-Ray", badge:"Popular", icon:"📡", features:["Ultra-low radiation","High resolution sensor","PC & Mac compatible","Instant image display"] },
-  { id:4, name:"Titanium Implant Kit", category:"Implants", badge:"", icon:"🦷", features:["Grade 5 titanium","Multiple sizes included","OSS compatible","CE certified"] },
-  { id:5, name:"Autoclave Sterilizer 18L", category:"Sterilization", badge:"Best Seller", icon:"🔬", features:["18 liter capacity","Class B sterilizer","Digital display","3 year warranty"] },
-  { id:6, name:"Orthodontic Bracket Kit", category:"Orthodontic", badge:"Popular", icon:"😁", features:["MBT prescription","Full set 20 brackets","Low profile design","Direct bonding"] },
-  { id:7, name:"Light Cure Composite", category:"Materials", badge:"", icon:"🧪", features:["Nano-hybrid formula","10 shade range","High polish retention","3-year shelf life"] },
-  { id:8, name:"Root Canal File Set", category:"Endodontic", badge:"Popular", icon:"🩺", features:["NiTi rotary files","30 files per pack","Color coded handles","Single use sterile"] },
+  { id:1, url:"https://straumannprod-h.assetsadobe2.com/is/image/content/dam/sites/straumann/xy/product-card/4-3/mint-green/KR0006-01_V01-Straumann_Surgical_Implants_RGB_AEM_Card_4-3.jpg" ,name:"Premium Dental Chair", category:"Chairs", badge:"Best Seller", icon:"🪑", features:["Hydraulic height adjustment","Integrated LED light","Memory foam cushioning","12-month warranty"] },
+  { id:2, url:"https://straumannprod-h.assetsadobe2.com/is/image/content/dam/sites/straumann/xy/product-card/4-3/mint-green/KR0015-01_V01_B-Prosthetic_Solution_RGB_AEM_Card_4-3.jpg" ,name:"Electric Dental Handpiece", category:"Handpieces", badge:"New", icon:"⚙️", features:["300,000 RPM speed","Whisper-quiet motor","Anti-retraction system","Autoclavable head"] },
+  { id:3, url:"https://straumannprod-h.assetsadobe2.com/is/image/content/dam/sites/straumann/xy/product-card/4-3/mint-green/Visual_Biomaterials_Galvosurge.jpg",name:"Digital X-Ray Sensor", category:"X-Ray", badge:"Popular", icon:"📡", features:["Ultra-low radiation","High resolution sensor","PC & Mac compatible","Instant image display"] },
+  { id:4, url:"https://straumannprod-h.assetsadobe2.com/is/image/content/dam/sites/straumann/xy/product-card/4-3/mint-green/Visual_Digital_Solutions_RGB_AEM_Card_4-3.jpeg" ,name:"Titanium Implant Kit", category:"Implants", badge:"", icon:"🦷", features:["Grade 5 titanium","Multiple sizes included","OSS compatible","CE certified"] },
+  { id:5, url:"https://straumannprod-h.assetsadobe2.com/is/image/content/dam/sites/straumann/xy/corporate-imagery/conceptual-imagery/Straumann_Conceptual_Education_01_Light.jpg" ,name:"Autoclave Sterilizer 18L", category:"Sterilization", badge:"Best Seller", icon:"🔬", features:["18 liter capacity","Class B sterilizer","Digital display","3 year warranty"] },
+  { id:6, url:"https://straumannprod-h.assetsadobe2.com/is/image/content/dam/sites/straumann/xy/corporate-imagery/portrait-emotive/Straumann_Portrait_Emotive_06.jpg" ,name:"Orthodontic Bracket Kit", category:"Orthodontic", badge:"Popular", icon:"😁", features:["MBT prescription","Full set 20 brackets","Low profile design","Direct bonding"] },
+  { id:7, url:"https://straumannprod-h.assetsadobe2.com/is/image/content/dam/sites/straumann/xy/corporate-imagery/science-and-innovation/Straumann_Science_Innovation_11.jpg" ,name:"Light Cure Composite", category:"Materials", badge:"", icon:"🧪", features:["Nano-hybrid formula","10 shade range","High polish retention","3-year shelf life"] },
+  { id:8, url:"https://straumannprod-h.assetsadobe2.com/is/image/content/dam/sites/straumann/xy/banners/header-banner/mobile-16-9/Straumann_Portrait_Emotive_011_Dark_Thread_Overlay_16-9.jpg" ,name:"Root Canal File Set", category:"Endodontic", badge:"Popular", icon:"🩺", features:["NiTi rotary files","30 files per pack","Color coded handles","Single use sterile"] },
   { id:9, name:"Dental Instrument Kit", category:"Instruments", badge:"New", icon:"🔧", features:["60-piece set","German steel","Autoclavable case","DIN certified"] },
   { id:10, name:"Dental Consumables Pack", category:"Consumables", badge:"", icon:"📦", features:["3-month supply","Clinic essentials","Gloves, masks, bibs","Bulk discount"] },
   { id:11, name:"Air-Water Syringe", category:"Instruments", badge:"", icon:"💧", features:["Triple function","Ergonomic handle","Autoclavable tips","Universal fit"] },
@@ -1161,9 +1185,10 @@ let currentFilter = 'All';
 function renderProducts(container, items) {
   container.innerHTML = items.map(p => `
     <div class="product-card">
-      <div class="product-img" style="background-image=url("'${p.url}'")">
+      <div class="product-img">
+	  <img src="${p.url}" alt="Description of the image">
         ${p.badge ? `<div class="product-badge">${p.badge}</div>` : ''}
-        <span style="font-size:52px;">${p.icon}</span>
+        
       </div>
       <div class="product-body">
         <div class="product-name">${p.name}</div>
